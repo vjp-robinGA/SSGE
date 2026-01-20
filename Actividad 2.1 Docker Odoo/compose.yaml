@@ -1,0 +1,19 @@
+services:
+  web:
+    image: odoo:17.0
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    volumes:
+    - ./volumesOdoo/addons:/mnt/extra-addons
+    - ./volumesOdoo/odoo/filestore:/var/lib/odoo/filestore
+    - ./volumesOdoo/odoo/sessions:/var/lib/odoo/sessions
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD=odoo
+      - POSTGRES_USER=odoo
+    volumes:
+    - ./volumesOdoo/dataPostgreeSQL:/var/lib/postgreesql/data
